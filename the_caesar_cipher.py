@@ -5,6 +5,7 @@ from string import ascii_lowercase, ascii_uppercase
 RUS_LOW = 'абвгдежзийклмнопрстуфхцчшщъыьэюя'
 RUS_UP = RUS_LOW.upper()
 
+
 # A function that performs an offset for a character. The character, the offset index are supplied and alphabet
 def cipher(alpha: str, change: int, alphabet: str) -> str:
     return alphabet[(alphabet.find(alpha) + change) % len(alphabet)]
@@ -29,6 +30,11 @@ def one_step_caesar(phrase: str, step: int) -> str:
     return phrase_new
 
 
+#The function cleans the string of all non-letter characters
+def clean_text(phrase: str) -> str:
+    return ''.join([letter for letter in phrase if letter.isalpha()])
+
+
 
 
 """words = phrase.split()
@@ -49,4 +55,6 @@ for i in range(len(words)):
     phrase_new += [word_new] """
 
 phrase, step = input(), int(input())
+
 print(one_step_caesar(phrase, step))
+print(clean_text(phrase))
