@@ -2,22 +2,36 @@
 # Declaration of constants used in the code
 from string import ascii_lowercase, ascii_uppercase
 
-RUS_LOW = 'абвгдеёжзийклмнопрстуфхцчшщъыьэюя'
+RUS_LOW = 'абвгдежзийклмнопрстуфхцчшщъыьэюя'
 RUS_UP = RUS_LOW.upper()
 
-
-# A function that performs an offset for a character. The character and the offset index are supplied.
-def caesar_cipher(alpha: str, change: int) -> str:
-    if alpha.isupper():
-        return ascii_uppercase[(ascii_uppercase.find(alpha) + change) % 26]
-    else:
-        return ascii_lowercase[(ascii_lowercase.find(alpha) + change) % 26]
+# A function that performs an offset for a character. The character, the offset index are supplied and alphabet
+def cipher(alpha: str, change: int, alphabet: str) -> str:
+    return alphabet[(alphabet.find(alpha) + change) % len(alphabet)]
 
 
-phrase, step = input(), 1
-phrase_new = ''
+# It parses the word character by character and determines which dictionary it belongs to
+def one_step_caesar(phrase: str, step: int) -> str:
+    phrase_new = ''
+    
+    for char in phrase:
+        if char in ascii_lowercase:
+            phrase_new += cipher(char, step, ascii_lowercase)
+        elif char in RUS_LOW:
+            phrase_new += cipher(char, step, RUS_LOW)
+        elif char in ascii_uppercase:
+            phrase_new += cipher(char, step, ascii_uppercase)
+        elif char in RUS_UP:
+            phrase_new += cipher(char, step, RUS_UP)
+        else:
+            phrase_new += char
+    
+    return phrase_new
 
-words = phrase.split()
+
+
+
+"""words = phrase.split()
 letters_len = []
 
 for word in words:
@@ -32,13 +46,7 @@ for i in range(len(words)):
             word_new += caesar_cipher(char, letters_len[i])
         else:
             word_new += char
-    phrase_new += [word_new]
+    phrase_new += [word_new] """
 
-
-#for char in phrase:
-    #if char.isalpha():
-        #phrase_new += caesar_cipher(char, step)
-    #else:
-        #phrase_new += char
-
-print(*phrase_new)
+phrase, step = input(), int(input())
+print(one_step_caesar(phrase, step))
