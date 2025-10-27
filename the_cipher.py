@@ -3,7 +3,7 @@
 # Declaration of constants used in the code
 from string import ascii_lowercase, ascii_uppercase
 
-RUS_LOW = 'абвгдежзийклмнопрстуфхцчшщъыьэюя'
+RUS_LOW = 'абвгдеёжзийклмнопрстуфхцчшщъыьэюя'
 RUS_UP = RUS_LOW.upper()
 
 
@@ -19,9 +19,9 @@ def cipher(alpha: str, change: int, alphabet: str) -> str:
 
 # The basic mechanism of the Caesar cipher
 def caesar() -> str:
-    text = clean_text(input('Enter the text')).upper()
+    text = clean_text(input('Enter the text ')).upper()
     print('To decrypt, enter the key with a minus sign')
-    key = int(input('Enter the key'))
+    key = int(input('Enter the key '))
     
     cipher_text = ''
     
@@ -42,8 +42,8 @@ def caesar() -> str:
 
 # The basic mechanism of the Vigenere cipher
 def vigenere() -> str:
-    text = clean_text(input()).upper()
-    key = clean_text(input()).upper()
+    text = clean_text(input('Enter the text ')).upper()
+    key = clean_text(input('Enter the key ')).upper()
     key_len = len(key)
 
     while True:
